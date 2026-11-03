@@ -144,7 +144,7 @@ export async function checkAllLinks() {
     l.selfBlocked = testSelfBlock(l, operation);
   }
   for (const b of blockers) {
-    cache.add(b.from + b.to);
+    if (useKnownBlockers) cache.add(b.from + b.to);
     if (!testBlocker(operation, b)) {
       WasabeeBlocker.removeBlocker(operation, b.from, b.to);
     }
