@@ -37,6 +37,7 @@ const OperationChecklistDialog = WDialog.extend({
   addHooks: function () {
     WDialog.prototype.addHooks.call(this);
     window.map.on("wasabee:op:select wasabee:op:change", this.update, this);
+    window.map.on("wasabee:crosslinks:done", this.update, this);
     window.map.on("wasabee:filter", this.update, this);
 
     // window.addHook("portalAdded", listenForAddedPortals);
@@ -48,6 +49,7 @@ const OperationChecklistDialog = WDialog.extend({
   removeHooks: function () {
     WDialog.prototype.removeHooks.call(this);
     window.map.off("wasabee:op:select wasabee:op:change", this.update, this);
+    window.map.off("wasabee:crosslinks:done", this.update, this);
     window.map.off("wasabee:filter", this.update, this);
 
     // window.removeHook("portalAdded", listenForAddedPortals);
